@@ -1,0 +1,1532 @@
+/*=========================================================
+  Student Portfolio Website
+  File: css/style.css
+  Part 1 (Global + Navbar + Hero + Buttons)
+==========================================================*/
+
+/*========================
+  GOOGLE FONTS
+=========================*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/*========================
+  CSS VARIABLES
+=========================*/
+:root{
+
+    --primary:#325694;
+    --primary-dark:#1e40af;
+    --secondary:#7a9ead;
+    --white:#af6060;
+    --black:#111827;
+    --gray:#6b7280;
+    --light:#f8fafc;
+    --card:#ffffff;
+    --border:#e5e7eb;
+
+    --shadow:0 10px 30px rgba(0,0,0,.10);
+
+    --radius:15px;
+
+    --transition:.35s ease;
+
+}
+
+/*========================
+  RESET
+=========================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:var(--light);
+
+    color:var(--black);
+
+    overflow-x:hidden;
+
+    line-height:1.7;
+
+}
+
+img{
+
+    width:100%;
+
+    display:block;
+
+}
+
+a{
+
+    text-decoration:none;
+
+}
+
+ul{
+
+    list-style:none;
+
+}
+
+section{
+
+    padding:100px 10%;
+
+}
+
+.title{
+
+    text-align:center;
+
+    font-size:40px;
+
+    margin-bottom:60px;
+
+    color:var(--primary);
+
+    position:relative;
+
+}
+
+.title::after{
+
+    content:"";
+
+    width:100px;
+
+    height:4px;
+
+    background:var(--primary);
+
+    position:absolute;
+
+    bottom:-15px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    border-radius:20px;
+
+}
+
+/*========================
+  BUTTON
+=========================*/
+
+.btn{
+
+    display:inline-block;
+
+    padding:14px 38px;
+
+    background:var(--primary);
+
+    color:#fff;
+
+    border-radius:40px;
+
+    font-weight:600;
+
+    transition:.4s;
+
+    box-shadow:0 10px 25px rgba(37,99,235,.3);
+
+}
+
+.btn:hover{
+
+    background:var(--primary-dark);
+
+    transform:translateY(-5px);
+
+}
+
+/*========================
+  NAVBAR
+=========================*/
+
+header{
+
+    position:fixed;
+
+    width:100%;
+
+    top:0;
+
+    left:0;
+
+    z-index:1000;
+
+    background:#fff;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+
+}
+
+.navbar{
+
+    width:90%;
+
+    margin:auto;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 0;
+
+}
+
+.logo{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:var(--primary);
+
+}
+
+.nav-links{
+
+    display:flex;
+
+    gap:35px;
+
+}
+
+.nav-links a{
+
+    color:var(--black);
+
+    font-weight:600;
+
+    position:relative;
+
+    transition:.3s;
+
+}
+
+.nav-links a:hover{
+
+    color:var(--primary);
+
+}
+
+.nav-links a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:0;
+
+    height:3px;
+
+    background:var(--primary);
+
+    transition:.3s;
+
+}
+
+.nav-links a:hover::after{
+
+    width:100%;
+
+}
+
+.menu-btn{
+
+    display:none;
+
+    font-size:28px;
+
+    cursor:pointer;
+
+    color:var(--primary);
+
+}
+
+/*========================
+  HOME SECTION
+=========================*/
+
+.home{
+
+    min-height:100vh;
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    align-items:center;
+
+    gap:80px;
+
+    background:linear-gradient(135deg,#eff6ff,#ffffff);
+
+}
+
+.home-content h3{
+
+    font-size:28px;
+
+    color:var(--gray);
+
+}
+
+.home-content h1{
+
+    font-size:60px;
+
+    margin:10px 0;
+
+    color:var(--primary);
+
+}
+
+.home-content h2{
+
+    font-size:34px;
+
+    color:#1f2937;
+
+    margin-bottom:20px;
+
+}
+
+.home-content p{
+
+    max-width:550px;
+
+    margin-bottom:35px;
+
+    color:var(--gray);
+
+}
+
+.home-image{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.home-image img{
+
+    width:420px;
+
+    height:420px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:8px solid var(--primary);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+
+    animation:floatImage 4s ease-in-out infinite;
+
+}
+
+/*========================
+  FLOAT ANIMATION
+=========================*/
+
+@keyframes floatImage{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-18px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*========================
+  SCROLLBAR
+=========================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#eee;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:var(--primary-dark);
+
+}
+
+/*========================
+  COMMON CARD STYLE
+=========================*/
+
+.card{
+
+    background:#fff;
+
+    border-radius:15px;
+
+    box-shadow:var(--shadow);
+
+    transition:.4s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+/*========================
+  SECTION FADE
+=========================*/
+
+.fade-up{
+
+    opacity:0;
+
+    transform:translateY(60px);
+
+    transition:1s;
+
+}
+
+.fade-up.active{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+/*=========================================================
+  Student Portfolio Website
+  File: css/style.css
+  Part 2 (About + Education + Skills)
+==========================================================*/
+
+/*========================
+  ABOUT SECTION
+=========================*/
+
+.about{
+
+    background:#ffffff;
+
+}
+
+.about-container{
+
+    display:grid;
+
+    grid-template-columns:1fr 1.2fr;
+
+    gap:60px;
+
+    align-items:center;
+
+}
+
+.about-container img{
+
+    width:350px;
+
+    height:350px;
+
+    margin:auto;
+
+    border-radius:20px;
+
+    object-fit:cover;
+
+    border:6px solid var(--primary);
+
+    box-shadow:0 20px 35px rgba(0,0,0,.15);
+
+    transition:var(--transition);
+
+}
+
+.about-container img:hover{
+
+    transform:scale(1.05);
+
+}
+
+.about-container h3{
+
+    font-size:32px;
+
+    color:var(--primary);
+
+    margin-bottom:20px;
+
+}
+
+.about-container p{
+
+    font-size:17px;
+
+    color:var(--gray);
+
+    margin-bottom:20px;
+
+    text-align:justify;
+
+}
+
+.about-container .btn{
+
+    margin-top:10px;
+
+}
+
+/*========================
+  EDUCATION SECTION
+=========================*/
+
+.education{
+
+    background:#f8fafc;
+
+}
+
+.education-box{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+
+    gap:30px;
+
+}
+
+.education .card{
+
+    background:#fff;
+
+    padding:35px 30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+    transition:0.4s;
+
+    cursor:pointer;
+
+}
+
+.education .card:hover{
+
+    transform:translateY(-12px);
+
+    box-shadow:0 20px 45px rgba(37,99,235,.20);
+
+}
+
+.education .card i{
+
+    font-size:60px;
+
+    color:var(--primary);
+
+    margin-bottom:20px;
+
+}
+
+.education .card h3{
+
+    font-size:24px;
+
+    margin-bottom:15px;
+
+    color:var(--black);
+
+}
+
+.education .card p{
+
+    color:var(--gray);
+
+    line-height:1.8;
+
+}
+
+/*========================
+  SKILLS SECTION
+=========================*/
+
+.skills{
+
+    background:#ffffff;
+
+}
+
+.skills-container{
+
+    max-width:850px;
+
+    margin:auto;
+
+}
+
+.skill{
+
+    margin-bottom:35px;
+
+}
+
+.skill span{
+
+    display:block;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    margin-bottom:12px;
+
+    color:var(--black);
+
+}
+
+.progress{
+
+    width:100%;
+
+    height:22px;
+
+    background:#e5e7eb;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+    box-shadow:inset 0 3px 8px rgba(0,0,0,.08);
+
+}
+
+.progress div{
+
+    height:100%;
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    align-items:center;
+
+    padding-right:15px;
+
+    color:#fff;
+
+    font-weight:600;
+
+    border-radius:50px;
+
+    animation:growBar 2s ease forwards;
+
+}
+
+/*========================
+  PROGRESS BARS
+=========================*/
+
+.html{
+
+    width:95%;
+
+    background:linear-gradient(90deg,#ff512f,#dd2476);
+
+}
+
+.css{
+
+    width:90%;
+
+    background:linear-gradient(90deg,#2193b0,#6dd5ed);
+
+}
+
+.js{
+
+    width:80%;
+
+    background:linear-gradient(90deg,#f7971e,#ffd200);
+
+}
+
+.bootstrap{
+
+    width:85%;
+
+    background:linear-gradient(90deg,#6a11cb,#2575fc);
+
+}
+
+.react{
+
+    width:70%;
+
+    background:linear-gradient(90deg,#00c6ff,#0072ff);
+
+}
+
+.python{
+
+    width:75%;
+
+    background:linear-gradient(90deg,#11998e,#38ef7d);
+
+}
+
+.java{
+
+    width:65%;
+
+    background:linear-gradient(90deg,#fc4a1a,#f7b733);
+
+}
+
+/*========================
+  BAR ANIMATION
+=========================*/
+
+@keyframes growBar{
+
+    from{
+
+        width:0;
+
+    }
+
+}
+
+/*========================
+  SKILL CARD EFFECT
+=========================*/
+
+.skill{
+
+    padding:15px;
+
+    border-radius:15px;
+
+    transition:0.4s;
+
+}
+
+.skill:hover{
+
+    background:#f3f8ff;
+
+    transform:translateX(8px);
+
+}
+
+/*========================
+  SECTION SPACING
+=========================*/
+
+.about,
+.education,
+.skills{
+
+    position:relative;
+
+}
+
+.about::before,
+.education::before,
+.skills::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:120px;
+
+    height:120px;
+
+    border-radius:50%;
+
+    background:rgba(37,99,235,.05);
+
+    top:40px;
+
+    right:40px;
+
+}
+
+.about::after,
+.education::after,
+.skills::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:50%;
+
+    background:rgba(56,189,248,.10);
+
+    bottom:30px;
+
+    left:40px;
+
+}
+
+/*========================
+  ICON ANIMATION
+=========================*/
+
+.education .card:hover i{
+
+    transform:rotateY(360deg);
+
+    transition:.8s;
+
+}
+
+/*========================
+  TEXT SELECTION
+=========================*/
+
+::selection{
+
+    background:var(--primary);
+
+    color:#fff;
+
+}
+/*=========================================================
+  Student Portfolio Website
+  File: css/style.css
+  Part 3 (Projects + Contact + Footer)
+==========================================================*/
+
+/*========================
+  PROJECTS SECTION
+=========================*/
+
+.projects{
+
+    background:#f8fafc;
+
+}
+
+.project-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+
+    gap:35px;
+
+}
+
+.project-card{
+
+    background:#fff;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+    transition:.4s;
+
+}
+
+.project-card:hover{
+
+    transform:translateY(-12px);
+
+    box-shadow:0 20px 45px rgba(37,99,235,.25);
+
+}
+
+.project-card img{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+
+    transition:.5s;
+
+}
+
+.project-card:hover img{
+
+    transform:scale(1.08);
+
+}
+
+.project-card h3{
+
+    font-size:24px;
+
+    color:var(--primary);
+
+    margin:20px;
+
+}
+
+.project-card p{
+
+    color:var(--gray);
+
+    padding:0 20px 25px;
+
+    line-height:1.8;
+
+}
+
+.project-card .btn{
+
+    margin:0 20px 25px;
+
+}
+
+/*========================
+  CONTACT SECTION
+=========================*/
+
+.contact{
+
+    background:#ffffff;
+
+}
+
+.contact form{
+
+    max-width:750px;
+
+    margin:auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+.contact input,
+.contact textarea{
+
+    width:100%;
+
+    padding:18px;
+
+    border:2px solid #e5e7eb;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    outline:none;
+
+    transition:.3s;
+
+    font-family:'Poppins',sans-serif;
+
+}
+
+.contact input:focus,
+.contact textarea:focus{
+
+    border-color:var(--primary);
+
+    box-shadow:0 0 10px rgba(37,99,235,.2);
+
+}
+
+.contact textarea{
+
+    resize:vertical;
+
+    min-height:180px;
+
+}
+
+.contact button{
+
+    width:220px;
+
+    border:none;
+
+    cursor:pointer;
+
+    align-self:center;
+
+}
+
+/*========================
+  FOOTER
+=========================*/
+
+footer{
+
+    background:var(--black);
+
+    color:#fff;
+
+    padding:35px 10%;
+
+    text-align:center;
+
+}
+
+footer p{
+
+    margin-bottom:20px;
+
+    font-size:15px;
+
+}
+
+.social{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:18px;
+
+}
+
+.social a{
+
+    width:48px;
+
+    height:48px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:#1f2937;
+
+    color:#fff;
+
+    font-size:20px;
+
+    transition:.4s;
+
+}
+
+.social a:hover{
+
+    background:var(--primary);
+
+    transform:translateY(-8px) rotate(360deg);
+
+}
+
+/*========================
+  SIMPLE FADE ANIMATION
+=========================*/
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.home-content,
+.home-image,
+.about-container,
+.education-box,
+.skills-container,
+.project-container,
+.contact form{
+
+    animation:fadeIn 1s ease;
+
+}
+
+/*========================
+  HOVER EFFECTS
+=========================*/
+
+input:hover,
+textarea:hover{
+
+    border-color:var(--secondary);
+
+}
+
+.btn:active{
+
+    transform:scale(.95);
+
+}
+
+.project-card:hover h3{
+
+    color:var(--primary-dark);
+
+}
+
+.logo:hover{
+
+    color:var(--secondary);
+
+    transition:.3s;
+
+}
+
+/*========================
+  BACK TO TOP BUTTON
+=========================*/
+
+.top-btn{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    background:var(--primary);
+
+    color:#fff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-decoration:none;
+
+    font-size:22px;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.2);
+
+    transition:.3s;
+
+    z-index:999;
+
+}
+
+.top-btn:hover{
+
+    background:var(--primary-dark);
+
+    transform:translateY(-5px);
+
+}
+/*=========================================================
+  Student Portfolio Website
+  File: css/style.css
+  Part 4 (Responsive + Mobile Menu + Final)
+==========================================================*/
+
+/*========================
+  TABLETS
+=========================*/
+
+@media (max-width:992px){
+
+    section{
+        padding:80px 7%;
+    }
+
+    .home{
+        grid-template-columns:1fr;
+        text-align:center;
+        gap:50px;
+    }
+
+    .home-content p{
+        margin:auto;
+        margin-bottom:30px;
+    }
+
+    .home-image img{
+        width:330px;
+        height:330px;
+    }
+
+    .about-container{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .about-container img{
+        width:300px;
+        height:300px;
+    }
+
+    .education-box{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .project-container{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+/*========================
+  MOBILE
+=========================*/
+
+@media (max-width:768px){
+
+    .menu-btn{
+        display:block;
+    }
+
+    .navbar{
+        position:relative;
+    }
+
+    .nav-links{
+
+        position:absolute;
+
+        top:80px;
+
+        left:-100%;
+
+        width:100%;
+
+        background:#fff;
+
+        flex-direction:column;
+
+        text-align:center;
+
+        padding:30px 0;
+
+        transition:.4s;
+
+        box-shadow:0 15px 30px rgba(0,0,0,.08);
+
+    }
+
+    .nav-links.active{
+        left:0;
+    }
+
+    .nav-links li{
+        margin:18px 0;
+    }
+
+    .home{
+        padding-top:140px;
+    }
+
+    .home-content h1{
+        font-size:42px;
+    }
+
+    .home-content h2{
+        font-size:26px;
+    }
+
+    .home-content h3{
+        font-size:22px;
+    }
+
+    .home-image img{
+
+        width:280px;
+
+        height:280px;
+
+    }
+
+    .title{
+        font-size:32px;
+    }
+
+    .education-box{
+        grid-template-columns:1fr;
+    }
+
+    .project-container{
+        grid-template-columns:1fr;
+    }
+
+    .contact button{
+        width:100%;
+    }
+
+}
+
+/*========================
+  SMALL MOBILE
+=========================*/
+
+@media (max-width:500px){
+
+    section{
+        padding:70px 5%;
+    }
+
+    .logo{
+        font-size:24px;
+    }
+
+    .home-content h1{
+        font-size:35px;
+    }
+
+    .home-content h2{
+        font-size:22px;
+    }
+
+    .home-content p{
+        font-size:15px;
+    }
+
+    .home-image img{
+        width:220px;
+        height:220px;
+    }
+
+    .about-container img{
+        width:220px;
+        height:220px;
+    }
+
+    .title{
+        font-size:28px;
+    }
+
+    .project-card img{
+        height:190px;
+    }
+
+}
+
+/*========================
+  UTILITIES
+=========================*/
+
+.text-center{
+    text-align:center;
+}
+
+.mt-1{
+    margin-top:10px;
+}
+
+.mt-2{
+    margin-top:20px;
+}
+
+.mt-3{
+    margin-top:30px;
+}
+
+.mb-1{
+    margin-bottom:10px;
+}
+
+.mb-2{
+    margin-bottom:20px;
+}
+
+.mb-3{
+    margin-bottom:30px;
+}
+
+.shadow{
+    box-shadow:var(--shadow);
+}
+
+.rounded{
+    border-radius:var(--radius);
+}
+
+/*========================
+  SMOOTH HOVER EFFECTS
+=========================*/
+
+.card,
+.project-card,
+.btn,
+.social a,
+.about-container img{
+
+    transition:all .35s ease;
+
+}
+
+/*========================
+  OPTIONAL GLASS EFFECT
+=========================*/
+
+.glass{
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,.2);
+
+}
+
+/*========================
+  LOADER (OPTIONAL)
+=========================*/
+
+.loader{
+
+    width:60px;
+
+    height:60px;
+
+    border:6px solid #ddd;
+
+    border-top:6px solid var(--primary);
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+
+}
+
+@keyframes spin{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+/* DARK MODE */
+
+body.dark-mode {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+.dark-mode header,
+.dark-mode nav,
+.dark-mode footer {
+    background-color: #1e1e1e;
+    color: white;
+}
+
+.dark-mode section,
+.dark-mode .card,
+.dark-mode .container {
+    background-color: #181818;
+    color: white;
+}
+
+.dark-mode a {
+    color: #00ffff;
+}
+
+.dark-mode button {
+    background-color: #333;
+    color: white;
+}
+
+.dark-mode input,
+.dark-mode textarea {
+    background-color: #222;
+    color: white;
+    border: 1px solid #555;
+}
+
+/* Smooth change */
+body {
+    transition: 0.4s;
+}
